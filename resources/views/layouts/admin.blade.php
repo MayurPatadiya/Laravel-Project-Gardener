@@ -199,16 +199,6 @@
                             <i class="fas fa-cog fa-fw me-3"></i><span>System Settings</span>
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link d-flex align-items-center p-3">
-                            <i class="fas fa-user-cog fa-fw me-3"></i><span>Profile</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link d-flex align-items-center p-3">
-                            <i class="fas fa-question-circle fa-fw me-3"></i><span>Help Center</span>
-                        </a>
-                    </li>
                 </ul>
             </div>
 

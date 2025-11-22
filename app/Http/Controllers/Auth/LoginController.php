@@ -20,43 +20,50 @@ class LoginController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(Request $request)
-    {
-        // 1. Validate the inputs
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+ public function store(Request $request)
+{
+    // 1. Validate login inputs
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
 
-        // 2. Attempt to log in
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            
-            $request->session()->regenerate();
-            $user = Auth::user();
+    // 2. Attempt login
+    if (Auth::attempt($credentials, $request->boolean('remember'))) {
 
-            // 3. SECURITY CHECK: Is this user a Customer?
-            if ($user->role === 'customer') {
-                
-                // KICK THEM OUT
-                Auth::logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
+        $request->session()->regenerate();
+        $user = Auth::user();
 
-                // Send back with error
-                throw ValidationException::withMessages([
-                    'email' => 'Access Denied: Customers cannot access the staff portal.',
-                ]);
-            }
+        // BLOCK CUSTOMERS
+        if ($user->role === 'customer') {
 
-            // 4. If Admin or Gardener, let them in!
-            return redirect()->intended(route('admin.dashboard'));
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'Access Denied: Customers cannot access the staff portal.',
+            ]);
         }
 
-        // 5. If email/password was wrong
-        throw ValidationException::withMessages([
-            'email' => trans('auth.failed'),
-        ]);
+        // ⭐ ROLE-BASED DASHBOARD REDIRECT
+        if ($user->role === 'superadmin' || $user->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->role === 'gardener') {
+            return redirect()->route('gardener.dashboard');
+        }
+
+        // fallback
+        return redirect()->route('login');
     }
+
+    // Wrong login
+    throw ValidationException::withMessages([
+        'email' => trans('auth.failed'),
+    ]);
+}
 
     /**
      * Destroy an authenticated session (Logout).

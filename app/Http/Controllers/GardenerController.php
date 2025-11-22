@@ -251,4 +251,55 @@ public function showKycAddress($id)
         abort(404);
     }
 }
+ public function profile()
+    {
+        $user = Auth::user();
+        
+        // Eager load the gardener profile associated with this user
+        // Assuming User model has: public function gardener() { return $this->hasOne(Gardener::class); }
+        $gardener = $user->gardener; 
+
+        // If manual query is needed instead of relationship:
+        // $gardener = Gardener::where('user_id', $user->id)->first();
+
+        return view('gardener.profile', compact('user', 'gardener'));
+    }
+public function showDocument($type)
+{
+    $user = Auth::user();
+    $gardener = $user->gardener;
+
+    if (!$gardener) {
+        abort(404);
+    }
+
+    // 1. Identify the database field
+    $dbPath = null;
+    if ($type === 'kyc_id') {
+        $dbPath = $gardener->kyc_id_path;
+    } elseif ($type === 'kyc_address') {
+        $dbPath = $gardener->kyc_address_path;
+    }
+
+    // 2. Check if we have a path from DB
+    if (!$dbPath) {
+        abort(404, 'Document not found in record');
+    }
+
+    // 3. Check if file physically exists in 'local' disk
+    if (!Storage::disk('local')->exists($dbPath)) {
+        // Debugging: This will kill the app and show you exactly where it looked
+        // Remove this dd() line after it works
+        // dd("Looking for:", Storage::disk('local')->path($dbPath));
+        
+        abort(404, 'File does not exist on server');
+    }
+
+    // 4. Get the safe absolute path for the response
+    $absolutePath = Storage::disk('local')->path($dbPath);
+
+    return response()->file($absolutePath);
+}
+
+
 }

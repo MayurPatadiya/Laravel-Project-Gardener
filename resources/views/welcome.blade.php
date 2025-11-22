@@ -1,16 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <title>Malibhaiyya - Your Garden's Best Friend</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #2e7d32;
@@ -40,12 +38,7 @@
             overflow-x: hidden;
         }
 
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
+        h1, h2, h3, h4, h5, h6 {
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
             line-height: 1.3;
@@ -110,7 +103,6 @@
             background-color: #e68900;
         }
 
-        /* --- FIX: Added btn-outline style --- */
         .btn-outline {
             background-color: transparent;
             color: var(--primary);
@@ -210,7 +202,6 @@
             cursor: pointer;
         }
 
-        /* --- FIX: Added auth-buttons class for responsiveness --- */
         .auth-buttons {
             display: flex;
             gap: 10px;
@@ -220,7 +211,7 @@
         .hero {
             padding-top: 150px;
             padding-bottom: 158px;
-            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
             background-size: cover;
             background-position: center;
             text-align: center;
@@ -328,7 +319,6 @@
             align-items: center;
             justify-content: center;
             overflow-y: auto;
-            /* --- FIX: Allow modal to scroll if content overflows --- */
             padding-top: 20px;
             padding-bottom: 20px;
         }
@@ -347,7 +337,6 @@
             animation: modalFadeIn 0.3s ease;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             margin: auto;
-            /* --- FIX: Ensure content is centered --- */
         }
 
         .modal-header {
@@ -424,12 +413,6 @@
             margin-bottom: 30px;
         }
 
-        .booking-header h2 {
-            color: var(--primary-dark);
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-
         .progress-bar {
             display: flex;
             justify-content: center;
@@ -453,6 +436,7 @@
             height: 2px;
             background-color: #ddd;
             z-index: 1;
+            transition: var(--transition);
         }
 
         .step-number {
@@ -678,7 +662,6 @@
             color: var(--primary);
         }
 
-        /* --- FIX: Added classes for modal responsiveness --- */
         .step3-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -796,6 +779,7 @@
             box-shadow: var(--shadow);
             transition: var(--transition);
             position: relative;
+            z-index: 1;
         }
 
         .testimonial-card:hover {
@@ -811,7 +795,6 @@
 
         .testimonial-text:before {
             content: "“";
-            /* --- FIX: Corrected quote character --- */
             font-size: 4rem;
             color: var(--primary-light);
             opacity: 0.2;
@@ -1156,7 +1139,6 @@
                 opacity: 0;
                 transform: translateY(-30px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -1168,7 +1150,6 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -1179,11 +1160,9 @@
             0% {
                 transform: translateY(0px);
             }
-
             50% {
                 transform: translateY(-20px);
             }
-
             100% {
                 transform: translateY(0px);
             }
@@ -1193,11 +1172,9 @@
             0% {
                 box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
             }
-
             70% {
                 box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
             }
-
             100% {
                 box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
             }
@@ -1208,7 +1185,6 @@
                 opacity: 0;
                 transform: translateY(-50px) scale(0.9);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -1219,7 +1195,6 @@
         .progress-container {
             position: fixed;
             top: 0;
-            /* --- FIX: Changed from '0' to '0' (no change) --- */
             left: 0;
             width: 100%;
             height: 4px;
@@ -1227,15 +1202,12 @@
             z-index: 1001;
         }
 
-        /* --- FIX: Progress bar class was duplicated in CSS, removed duplication --- */
-        /* Note: .progress-bar was defined twice, I kept the one inside .progress-container */
         .progress-container .progress-bar {
             height: 4px;
             background: linear-gradient(90deg, var(--primary), var(--secondary));
             width: 0%;
             transition: width 0.3s ease;
         }
-
 
         /* Scroll to Top Button */
         .scroll-to-top {
@@ -1269,111 +1241,70 @@
 
         /* Responsive Styles */
         @media (max-width: 992px) {
-            /* .about-content was not in HTML, so I removed it */
-            /* .about-content {
-                flex-direction: column;
-            } */
-
             .contact-content {
                 flex-direction: column;
             }
-
             .hero h1 {
                 font-size: 2.8rem;
             }
-
-            /* .plan-card was not in HTML, so I removed it */
-            /* .plan-card.popular {
-                transform: scale(1);
-            }
-
-            .plan-card.popular:hover {
-                transform: translateY(-5px);
-            } */
         }
 
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
-                /* --- FIX: Base style is 'none', 'active' class will show it --- */
             }
-
-            /* --- FIX: Show mobile menu --- */
             .nav-links.active {
                 display: flex;
                 flex-direction: column;
                 position: absolute;
                 top: 100%;
-                /* Position below header */
                 left: 0;
                 width: 100%;
                 background-color: var(--white);
                 box-shadow: var(--shadow);
                 padding: 10px 0;
             }
-
             .nav-links.active li {
                 margin: 10px 20px;
                 text-align: center;
             }
-
-            /* --- FIX: Hide auth buttons on mobile header --- */
             .auth-buttons {
                 display: none;
             }
-
-
             .mobile-menu {
                 display: block;
             }
-
             .hero-btns {
                 flex-direction: column;
                 align-items: center;
             }
-
             .hero-btns .btn {
                 width: 100%;
                 max-width: 300px;
             }
-
-            /* .stats was not in HTML, so I removed it */
-            /* .stats {
-                flex-direction: column;
-                gap: 20px;
-            } */
-
             section {
                 padding: 60px 0;
             }
-
             .section-title h2 {
                 font-size: 2rem;
             }
-
             .testimonials-grid {
                 grid-template-columns: 1fr;
             }
-
             .booking-modal .modal-content {
                 width: 95%;
                 padding: 20px;
             }
-
             .service-grid {
                 grid-template-columns: 1fr;
             }
-
             .booking-actions {
                 flex-direction: column;
                 gap: 15px;
             }
-
             .booking-actions .btn {
                 width: 100%;
             }
-
-            /* --- FIX: Stack modal grid on medium screens --- */
             .step3-grid {
                 grid-template-columns: 1fr;
             }
@@ -1384,40 +1315,67 @@
                 font-size: 2.0rem;
                 text-align: center;
             }
-
             .hero p {
                 font-size: 1.1rem;
             }
-
             .floating-plants {
                 display: none;
             }
-
             .modal-content {
                 padding: 20px;
             }
-
             .faq-question h3 {
                 font-size: 1rem;
             }
-
             .progress-step:not(:last-child):after {
                 width: 70%;
             }
-
-            /* --- FIX: Stack modal form elements on small screens --- */
             .account-options {
                 flex-direction: column;
                 gap: 10px;
             }
-
             .coupon-group {
                 flex-direction: column;
             }
-
             .coupon-group .btn {
                 width: 100%;
             }
+        }
+
+        /* New Styles for Payment Success/Processing */
+        .payment-status-content {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .payment-status-content.active {
+            display: block;
+        }
+
+        .payment-status-content i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        #paymentProcessing i {
+            color: var(--secondary);
+        }
+
+        #paymentSuccess i {
+            color: var(--primary);
+        }
+
+        #paymentSuccess h2 {
+            color: var(--primary);
+        }
+
+        .booking-details-box {
+            background-color: #f0fff0;
+            border: 1px solid var(--primary-light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
         }
     </style>
 </head>
@@ -1441,13 +1399,11 @@
                 <form id="loginForm">
                     <div class="form-group">
                         <label for="loginEmail">Email Address</label>
-                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email"
-                            required>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
                     </div>
                     <div class="form-group">
                         <label for="loginPassword">Password</label>
-                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password"
-                            required>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
                     </div>
                     <div class="form-group">
                         <a href="#" style="color: var(--primary); text-decoration: none;">Forgot Password?</a>
@@ -1458,265 +1414,281 @@
                 <button type="button" class="btn" id="submitLogin">Login</button>
             </div>
             <div style="text-align: center; margin-top: 20px;">
-                <p>Don't have an account? <a href="#" style="color: var(--primary); text-decoration: none;">Sign Up</a>
-                </p>
+                <p>Don't have an account? <a href="#" style="color: var(--primary); text-decoration: none;">Sign Up</a></p>
             </div>
         </div>
     </div>
 
     <div class="modal booking-modal" id="bookingModal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h2>Book a Service</h2>
-                <button class="close-modal" id="closeBookingModal">&times;</button>
-            </div>
-            <div class="booking-header">
-                <div class="progress-bar">
-                    <div class="progress-step active" data-step="1">
-                        <div class="step-number">1</div>
-                        <div class="step-label">Service</div>
-                    </div>
-                    <div class="progress-step" data-step="2">
-                        <div class="step-number">2</div>
-                        <div class="step-label">Schedule</div>
-                    </div>
-                    <div class="progress-step" data-step="3">
-                        <div class="step-number">3</div>
-                        <div class="step-label">Add-ons</div>
-                    </div>
-                    <div class="progress-step" data-step="4">
-                        <div class="step-number">4</div>
-                        <div class="step-label">Confirm & Pay</div>
+            <div id="bookingSteps">
+                <div class="modal-header">
+                    <h2>Book a Service</h2>
+                    <button class="close-modal" id="closeBookingModal">&times;</button>
+                </div>
+                <div class="booking-header">
+                    <div class="progress-bar">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Service</div>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Schedule</div>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Add-ons</div>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-number">4</div>
+                            <div class="step-label">Confirm & Pay</div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="step-content active" id="step1">
-                <h3 style="text-align: center; margin-bottom: 20px;">What kind of gardening service do you need?</h3>
-                <div class="service-grid">
-                    <div class="service-option" data-service="balcony">
-                        <div class="service-icon">🪴</div>
-                        <h3>Balcony Garden</h3>
-                        <p>Pot setup & plant care</p>
+                <div class="step-content active" id="step1">
+                    <h3 style="text-align: center; margin-bottom: 20px;">What kind of gardening service do you need?</h3>
+                    <div class="service-grid">
+                        <div class="service-option" data-service="balcony">
+                            <div class="service-icon">🪴</div>
+                            <h3>Balcony Garden</h3>
+                            <p>Pot setup & plant care</p>
+                        </div>
+                        <div class="service-option" data-service="lawn">
+                            <div class="service-icon">🌾</div>
+                            <h3>Lawn Care</h3>
+                            <p>Grass trimming & maintenance</p>
+                        </div>
+                        <div class="service-option" data-service="full">
+                            <div class="service-icon">🌳</div>
+                            <h3>Full Garden Maintenance</h3>
+                            <p>Monthly care package</p>
+                        </div>
+                        <div class="service-option" data-service="pest">
+                            <div class="service-icon">🐛</div>
+                            <h3>Pest Control</h3>
+                            <p>Eco-friendly garden pest treatment</p>
+                        </div>
+                        <div class="service-option" data-service="planting">
+                            <div class="service-icon">🌱</div>
+                            <h3>Planting & Potting</h3>
+                            <p>Soil, potting & plant installation</p>
+                        </div>
                     </div>
-                    <div class="service-option" data-service="lawn">
-                        <div class="service-icon">🌾</div>
-                        <h3>Lawn Care</h3>
-                        <p>Grass trimming & maintenance</p>
-                    </div>
-                    <div class="service-option" data-service="full">
-                        <div class="service-icon">🌳</div>
-                        <h3>Full Garden Maintenance</h3>
-                        <p>Monthly care package</p>
-                    </div>
-                    <div class="service-option" data-service="pest">
-                        <div class="service-icon">🐛</div>
-                        <h3>Pest Control</h3>
-                        <p>Eco-friendly garden pest treatment</p>
-                    </div>
-                    <div class="service-option" data-service="planting">
-                        <div class="service-icon">🌱</div>
-                        <h3>Planting & Potting</h3>
-                        <p>Soil, potting & plant installation</p>
+                    <div class="booking-actions">
+                        <div></div> <button class="btn" id="nextToStep2">Next →</button>
                     </div>
                 </div>
-                <div class="booking-actions">
-                    <div></div> <button class="btn" id="nextToStep2">Next →</button>
-                </div>
-            </div>
 
-            <div class="step-content" id="step2">
-                <h3 style="text-align: center; margin-bottom: 20px;">When & Where should our gardener come?</h3>
-                <div class="form-group">
-                    <label for="address">Enter your address</label>
-                    <input type="text" id="address" class="form-control" placeholder="123 Main St, City">
+                <div class="step-content" id="step2">
+                    <h3 style="text-align: center; margin-bottom: 20px;">When & Where should our gardener come?</h3>
+                    <div class="form-group">
+                        <label for="address">Enter your address</label>
+                        <input type="text" id="address" class="form-control" placeholder="123 Main St, City">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Select Date</label>
+                        <input type="date" id="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Select Time Slot</label>
+                        <select id="time" class="form-control">
+                            <option value="">Choose a time</option>
+                            <option value="9:00 AM - 10:00 AM">9:00 AM - 10:00 AM</option>
+                            <option value="10:30 AM - 11:30 AM">10:30 AM - 11:30 AM</option>
+                            <option value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</option>
+                            <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="booking-actions">
+                        <button class="btn btn-outline" id="backToStep1">← Back</button>
+                        <button class="btn" id="nextToStep3">Next →</button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="date">Select Date</label>
-                    <input type="date" id="date" class="form-control">
-                </div>
-                <div class="form-group">
-                    <label for="time">Select Time Slot</label>
-                    <select id="time" class="form-control">
-                        <option value="">Choose a time</option>
-                        <option value="9:00 AM - 10:00 AM">9:00 AM - 10:00 AM</option>
-                        <option value="10:30 AM - 11:30 AM">10:30 AM - 11:30 AM</option>
-                        <option value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</option>
-                        <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
-                    </select>
-                </div>
-                <div class="booking-actions">
-                    <button class="btn btn-outline" id="backToStep1">← Back</button>
-                    <button class="btn" id="nextToStep3">Next →</button>
-                </div>
-            </div>
 
-            <div class="step-content" id="step3">
-                <div class="step3-grid">
-                    <div>
-                        <h3 style="margin-bottom: 20px;">Enhance your service with these add-ons</h3>
-                        <div class="addon-option" data-addon="fertilizer">
-                            <div class="addon-info">
-                                <div class="addon-checkbox"></div>
-                                <div>
-                                    <h4>Premium Fertilizer</h4>
-                                    <p>Organic nutrients for healthy growth</p>
+                <div class="step-content" id="step3">
+                    <div class="step3-grid">
+                        <div>
+                            <h3 style="margin-bottom: 20px;">Enhance your service with these add-ons</h3>
+                            <div class="addon-option" data-addon="fertilizer">
+                                <div class="addon-info">
+                                    <div class="addon-checkbox"></div>
+                                    <div>
+                                        <h4>Premium Fertilizer</h4>
+                                        <p>Organic nutrients for healthy growth</p>
+                                    </div>
+                                </div>
+                                <div class="addon-price">₹150</div>
+                            </div>
+                            <div class="addon-option" data-addon="pest-control">
+                                <div class="addon-info">
+                                    <div class="addon-checkbox"></div>
+                                    <div>
+                                        <h4>Organic Pest Control</h4>
+                                        <p>Natural protection from pests</p>
+                                    </div>
+                                </div>
+                                <div class="addon-price">₹250</div>
+                            </div>
+                            <div class="addon-option" data-addon="tool-sharpening">
+                                <div class="addon-info">
+                                    <div class="addon-checkbox"></div>
+                                    <div>
+                                        <h4>Tool Sharpening</h4>
+                                        <p>Sharpen your gardening tools</p>
+                                    </div>
+                                </div>
+                                <div class="addon-price">₹100</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 20px;">Your Order Summary</h3>
+                            <div class="booking-summary">
+                                <div class="summary-item">
+                                    <span>Service:</span>
+                                    <span id="summary-service">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Date:</span>
+                                    <span id="summary-date">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Time:</span>
+                                    <span id="summary-time">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Address:</span>
+                                    <span id="summary-address">-</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Base Service Cost:</span>
+                                    <span id="summary-base-cost">₹0</span>
+                                </div>
+                                <div id="addons-summary"></div>
+                                <div class="summary-total">
+                                    <span>TOTAL:</span>
+                                    <span id="summary-total">₹0</span>
                                 </div>
                             </div>
-                            <div class="addon-price">₹150</div>
-                        </div>
-                        <div class="addon-option" data-addon="pest-control">
-                            <div class="addon-info">
-                                <div class="addon-checkbox"></div>
-                                <div>
-                                    <h4>Organic Pest Control</h4>
-                                    <p>Natural protection from pests</p>
-                                </div>
-                            </div>
-                            <div class="addon-price">₹250</div>
-                        </div>
-                        <div class="addon-option" data-addon="tool-sharpening">
-                            <div class="addon-info">
-                                <div class="addon-checkbox"></div>
-                                <div>
-                                    <h4>Tool Sharpening</h4>
-                                    <p>Sharpen your gardening tools</p>
-                                </div>
-                            </div>
-                            <div class="addon-price">₹100</div>
                         </div>
                     </div>
-                    <div>
-                        <h3 style="margin-bottom: 20px;">Your Order Summary</h3>
-                        <div class="booking-summary">
-                            <div class="summary-item">
-                                <span>Service:</span>
-                                <span id="summary-service">-</span>
+                    <div class="booking-actions">
+                        <button class="btn btn-outline" id="backToStep2">← Back</button>
+                        <button class="btn" id="nextToStep4">Proceed to Payment →</button>
+                    </div>
+                </div>
+
+                <div class="step-content" id="step4">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Confirm & Pay</h3>
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h2 style="color: var(--primary); font-size: 2.5rem;" id="final-total">₹0</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Already a customer? <a href="#" style="color: var(--primary); text-decoration: none;" id="loginFromBooking">Login</a></label>
+                        <div class="account-options">
+                            <div style="display: flex; align-items: center;">
+                                <input type="radio" id="guest" name="account" checked>
+                                <label for="guest" style="margin-left: 8px;">Continue as Guest</label>
                             </div>
-                            <div class="summary-item">
-                                <span>Date:</span>
-                                <span id="summary-date">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>Time:</span>
-                                <span id="summary-time">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>Address:</span>
-                                <span id="summary-address">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>Base Service Cost:</span>
-                                <span id="summary-base-cost">₹0</span>
-                            </div>
-                            <div id="addons-summary"></div>
-                            <div class="summary-total">
-                                <span>TOTAL:</span>
-                                <span id="summary-total">₹0</span>
+                            <div style="display: flex; align-items: center;">
+                                <input type="radio" id="create-account" name="account">
+                                <label for="create-account" style="margin-left: 8px;">Create Account & Pay</label>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="booking-actions">
-                    <button class="btn btn-outline" id="backToStep2">← Back</button>
-                    <button class="btn" id="nextToStep4">Proceed to Payment →</button>
-                </div>
-            </div>
 
-            <div class="step-content" id="step4">
-                <h3 style="text-align: center; margin-bottom: 20px;">Confirm & Pay</h3>
-                <div style="text-align: center; margin-bottom: 30px;">
-                    <h2 style="color: var(--primary); font-size: 2.5rem;" id="final-total">₹0</h2>
-                </div>
+                    <div id="guest-fields">
+                        <div class="form-group">
+                            <label for="guest-email">Email Address</label>
+                            <input type="email" id="guest-email" class="form-control" placeholder="Enter your email">
+                        </div>
+                    </div>
 
-                <div class="form-group">
-                    <label>Already a customer? <a href="#" style="color: var(--primary); text-decoration: none;"
-                            id="loginFromBooking">Login</a></label>
-                    <div class="account-options">
+                    <div id="account-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="account-email">Email Address</label>
+                            <input type="email" id="account-email" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="account-password">Password</label>
+                            <input type="password" id="account-password" class="form-control" placeholder="Create a password">
+                        </div>
+                        <div class="form-group">
+                            <label for="account-confirm-password">Confirm Password</label>
+                            <input type="password" id="account-confirm-password" class="form-control" placeholder="Confirm your password">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Payment Method</label>
+                        <div class="payment-option selected" data-payment="razorpay">
+                            <div class="payment-info">
+                                <div class="payment-radio"></div>
+                                <div class="payment-logo">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div>
+                                    <h4>Pay with Razorpay</h4>
+                                    <p>Cards, UPI, Netbanking</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-option" data-payment="other">
+                            <div class="payment-info">
+                                <div class="payment-radio"></div>
+                                <div class="payment-logo">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div>
+                                    <h4>Cash on Delivery (COD)</h4>
+                                    <p>Other Payment Method</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coupon">Have a coupon code?</label>
+                        <div class="coupon-group">
+                            <input type="text" id="coupon" class="form-control" placeholder="Enter coupon code">
+                            <button class="btn" style="white-space: nowrap;">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
                         <div style="display: flex; align-items: center;">
-                            <input type="radio" id="guest" name="account" checked>
-                            <label for="guest" style="margin-left: 8px;">Continue as Guest</label>
-                        </div>
-                        <div style="display: flex; align-items: center;">
-                            <input type="radio" id="create-account" name="account">
-                            <label for="create-account" style="margin-left: 8px;">Create Account & Pay</label>
+                            <input type="checkbox" id="terms" style="margin-right: 10px;">
+                            <label for="terms">By proceeding, I agree to the <a href="#" style="color: var(--primary); text-decoration: none;">Terms & Conditions</a></label>
                         </div>
                     </div>
-                </div>
 
-                <div id="guest-fields">
-                    <div class="form-group">
-                        <label for="guest-email">Email Address</label>
-                        <input type="email" id="guest-email" class="form-control" placeholder="Enter your email">
+                    <div class="booking-actions">
+                        <button class="btn btn-outline" id="backToStep3">← Back</button>
+                        <button class="btn" id="payNow">Pay Now</button>
                     </div>
-                </div>
-
-                <div id="account-fields" style="display: none;">
-                    <div class="form-group">
-                        <label for="account-email">Email Address</label>
-                        <input type="email" id="account-email" class="form-control" placeholder="Enter your email">
-                    </div>
-                    <div class="form-group">
-                        <label for="account-password">Password</label>
-                        <input type="password" id="account-password" class="form-control"
-                            placeholder="Create a password">
-                    </div>
-                    <div class="form-group">
-                        <label for="account-confirm-password">Confirm Password</label>
-                        <input type="password" id="account-confirm-password" class="form-control"
-                            placeholder="Confirm your password">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Select Payment Method</label>
-                    <div class="payment-option selected" data-payment="razorpay">
-                        <div class="payment-info">
-                            <div class="payment-radio"></div>
-                            <div class="payment-logo">
-                                <i class="fas fa-credit-card"></i>
-                            </div>
-                            <div>
-                                <h4>Pay with Razorpay</h4>
-                                <p>Cards, UPI, Netbanking</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="payment-option" data-payment="other">
-                        <div class="payment-info">
-                            <div class="payment-radio"></div>
-                            <div class="payment-logo">
-                                <i class="fas fa-wallet"></i>
-                            </div>
-                            <div>
-                                <h4>Other Payment Method</h4>
-                                <p>Cash on delivery</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="coupon">Have a coupon code?</label>
-                    <div class="coupon-group">
-                        <input type="text" id="coupon" class="form-control" placeholder="Enter coupon code">
-                        <button class="btn" style="white-space: nowrap;">Apply</button>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <div style="display: flex; align-items: center;">
-                        <input type="checkbox" id="terms" style="margin-right: 10px;">
-                        <label for="terms">By proceeding, I agree to the <a href="#"
-                                style="color: var(--primary); text-decoration: none;">Terms & Conditions</a></label>
-                    </div>
-                </div>
-
-                <div class="booking-actions">
-                    <button class="btn btn-outline" id="backToStep3">← Back</button>
-                    <button class="btn" id="payNow">Pay Now</button>
                 </div>
             </div>
+
+            <div class="payment-status-content" id="paymentProcessing">
+                <i class="fas fa-spinner fa-spin"></i>
+                <h2>Processing Payment...</h2>
+                <p>Please do not close this window. Redirecting you to the payment gateway.</p>
+            </div>
+
+            <div class="payment-status-content" id="paymentSuccess">
+                <i class="fas fa-check-circle"></i>
+                <h2>Booking Confirmed!</h2>
+                <p>Your gardening service has been successfully booked.</p>
+                <div class="booking-details-box">
+                    <h4 style="color: var(--primary-dark); margin-bottom: 10px;">Order Details</h4>
+                    <div id="bookingDetails" style="text-align: left; font-size: 0.95rem;">
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: 20px;" id="closeAfterSuccess">Done</button>
+            </div>
+
         </div>
     </div>
 
@@ -1735,7 +1707,6 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
                 <div class="auth-buttons">
-                    <button class="btn btn-outline" id="loginBtn">Login</button>
                     <button class="btn" id="bookAppointmentBtn">Book Appointment</button>
                 </div>
                 <div class="mobile-menu">
@@ -1751,7 +1722,6 @@
                 <h1>Solutions for Garden Maintenance Book Your Slot</h1>
                 <p>Book appointments with malibhaiya.com for your gardening needs</p>
                 <div class="hero-btns">
-                    <button class="btn" id="heroLoginBtn">Login</button>
                     <button class="btn btn-secondary" id="heroBookBtn">Book Appointment</button>
                 </div>
             </div>
@@ -1825,8 +1795,7 @@
             <div class="testimonials-grid">
                 <div class="testimonial-card">
                     <div class="testimonial-text">
-                        My balcony looks like a mini jungle now! Malibhaiyya's team visits weekly and keeps everything
-                        perfect. The plants have never been healthier.
+                        My balcony looks like a mini jungle now! Malibhaiyya's team visits weekly and keeps everything perfect. The plants have never been healthier.
                     </div>
                     <div class="testimonial-author">
                         <div class="author-image">
@@ -1847,8 +1816,7 @@
                 </div>
                 <div class="testimonial-card">
                     <div class="testimonial-text">
-                        Excellent service! The team transformed my neglected terrace into a beautiful garden. Their
-                        knowledge of plants is impressive.
+                        Excellent service! The team transformed my neglected terrace into a beautiful garden. Their knowledge of plants is impressive.
                     </div>
                     <div class="testimonial-author">
                         <div class="author-image">
@@ -1869,8 +1837,7 @@
                 </div>
                 <div class="testimonial-card">
                     <div class="testimonial-text">
-                        Professional, punctual, and passionate about gardening. My indoor plants have never looked
-                        better. Highly recommended!
+                        Professional, punctual, and passionate about gardening. My indoor plants have never looked better. Highly recommended!
                     </div>
                     <div class="testimonial-author">
                         <div class="author-image">
@@ -1906,9 +1873,7 @@
                         <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
                     </div>
                     <div class="faq-answer">
-                        <p>For optimal garden health, we recommend weekly maintenance for balcony gardens, bi-weekly for
-                            small to medium gardens, and monthly for larger spaces. However, we can customize a schedule
-                            based on your specific needs and plant types.</p>
+                        <p>For optimal garden health, we recommend weekly maintenance for balcony gardens, bi-weekly for small to medium gardens, and monthly for larger spaces. However, we can customize a schedule based on your specific needs and plant types.</p>
                     </div>
                 </div>
                 <div class="faq-item">
@@ -1917,9 +1882,7 @@
                         <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
                     </div>
                     <div class="faq-answer">
-                        <p>Yes, our professional gardeners come fully equipped with all necessary tools, equipment, and
-                            safety gear. You don't need to provide anything unless you have specific preferences for
-                            certain organic products.</p>
+                        <p>Yes, our professional gardeners come fully equipped with all necessary tools, equipment, and safety gear. You don't need to provide anything unless you have specific preferences for certain organic products.</p>
                     </div>
                 </div>
                 <div class="faq-item">
@@ -1928,9 +1891,7 @@
                         <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
                     </div>
                     <div class="faq-answer">
-                        <p>We currently serve major metropolitan areas including Mumbai, Delhi, Bangalore, Pune, and
-                            Hyderabad. We're expanding rapidly, so if your city isn't listed, please contact us as we
-                            may be starting services there soon.</p>
+                        <p>We currently serve major metropolitan areas including Mumbai, Delhi, Bangalore, Pune, and Hyderabad. We're expanding rapidly, so if your city isn't listed, please contact us as we may be starting services there soon.</p>
                     </div>
                 </div>
             </div>
@@ -1945,7 +1906,7 @@
             </div>
             <div class="contact-content">
                 <div class="contact-form">
-                    <form>
+                    <form id="contactForm">
                         <div class="form-group">
                             <label for="name">Full Name</label>
                             <input type="text" id="name" class="form-control" placeholder="Enter your name">
@@ -1960,8 +1921,7 @@
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" class="form-control" rows="5"
-                                placeholder="Tell us about your gardening needs"></textarea>
+                            <textarea id="message" class="form-control" rows="5" placeholder="Tell us about your gardening needs"></textarea>
                         </div>
                         <button type="submit" class="btn">Book Your Free Garden Inspection 🌿</button>
                     </form>
@@ -2035,6 +1995,7 @@
                         <li><a href="#">Lawn Mowing & Maintenance</a></li>
                         <li><a href="#">Cutting & Pruning</a></li>
                         <li><a href="#">Tree Cutting Services</a></li>
+                        <li><a href="#">Garden Designing</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -2052,448 +2013,692 @@
         </div>
     </footer>
 
-  <script>
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // --- Helper: Safe Event Listener ---
-    // This prevents the script from crashing if an ID is missing
-    function addSafeListener(id, event, callback) {
-        const el = document.getElementById(id);
-        if (el) {
-            el.addEventListener(event, callback);
-        } else {
-            console.warn('Element not found:', id);
-        }
-    }
-
-    // --- Header Scroll Effect ---
-    const header = document.getElementById('header');
-    if (header) {
-        window.addEventListener('scroll', function () {
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-    }
-
-    // --- Progress Bar ---
-    window.addEventListener('scroll', function () {
-        const winHeight = window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
-        const winTop = window.pageYOffset;
-        const progressBar = document.getElementById('progressBar');
-        if(progressBar && docHeight > winHeight) {
-            const progress = (winTop / (docHeight - winHeight)) * 100;
-            progressBar.style.width = progress + '%';
-        }
-    });
-
-    // --- Scroll to Top ---
-    const scrollToTopBtn = document.getElementById('scrollToTop');
-    if (scrollToTopBtn) {
-        window.addEventListener('scroll', function () {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.classList.add('active');
-            } else {
-                scrollToTopBtn.classList.remove('active');
-            }
-        });
-        scrollToTopBtn.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    // --- Mobile Menu ---
-    const mobileMenu = document.querySelector('.mobile-menu');
-    const navLinks = document.querySelector('.nav-links');
-    if (mobileMenu && navLinks) {
-        mobileMenu.addEventListener('click', function () {
-            navLinks.classList.toggle('active');
-        });
-    }
-
-    // --- Modal Elements ---
-    const bookingModal = document.getElementById('bookingModal');
-    const loginModal = document.getElementById('loginModal');
-
-    // --- Open Booking Modal Functions ---
-    function openBookingModal(e) {
-        if(e) e.preventDefault();
-        if(bookingModal) {
-            bookingModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            resetBookingForm();
-        }
-    }
-
-    // Attach to all Booking Buttons safely
-    addSafeListener('bookAppointmentBtn', 'click', openBookingModal);
-    addSafeListener('heroBookBtn', 'click', openBookingModal);
-    addSafeListener('viewAllServices', 'click', openBookingModal);
-
-    // Service Cards Buttons
-    document.querySelectorAll('.book-service-btn').forEach(btn => {
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            const service = this.getAttribute('data-service');
-            openBookingModal();
-            
-            // Select the service in the modal
-            setTimeout(() => {
-                const serviceOption = document.querySelector(`.service-option[data-service="${service}"]`);
-                if (serviceOption) {
-                    selectService(serviceOption);
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Helper: Safe Event Listener
+            function addSafeListener(id, event, callback) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener(event, callback);
+                } else {
+                    console.warn('Element not found:', id);
                 }
-            }, 100);
-        });
-    });
-
-    // --- Close Modal Functions ---
-    function closeModals() {
-        if(bookingModal) bookingModal.classList.remove('active');
-        if(loginModal) loginModal.classList.remove('active');
-        document.body.style.overflow = 'auto';
-    }
-
-    addSafeListener('closeBookingModal', 'click', closeModals);
-    addSafeListener('closeLoginModal', 'click', closeModals);
-
-    // Click outside to close
-    window.addEventListener('click', function (e) {
-        if (e.target === bookingModal || e.target === loginModal) {
-            closeModals();
-        }
-    });
-
-    // --- Login Modal Logic ---
-    function openLoginModal(e) {
-        if(e) e.preventDefault();
-        if(bookingModal) bookingModal.classList.remove('active'); // Close booking if open
-        if(loginModal) {
-            loginModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-    }
-
-    addSafeListener('loginBtn', 'click', openLoginModal);
-    addSafeListener('heroLoginBtn', 'click', openLoginModal);
-    addSafeListener('loginFromBooking', 'click', openLoginModal);
-
-
-    // --- Booking Step Navigation ---
-    addSafeListener('nextToStep2', 'click', () => {
-        if (!selectedService) {
-            Swal.fire({ icon: 'warning', title: 'Select Service', text: 'Please select a service to continue' });
-            return;
-        }
-        goToStep(2);
-    });
-
-    addSafeListener('nextToStep3', 'click', () => {
-        const addr = document.getElementById('address').value;
-        const date = document.getElementById('date').value;
-        const time = document.getElementById('time').value;
-        if (!addr || !date || !time) {
-            Swal.fire({ icon: 'warning', title: 'Missing Details', text: 'Please fill in all schedule details' });
-            return;
-        }
-        updateSummary();
-        goToStep(3);
-    });
-
-    addSafeListener('nextToStep4', 'click', () => {
-        updateSummary();
-        goToStep(4);
-    });
-
-    addSafeListener('backToStep1', 'click', () => goToStep(1));
-    addSafeListener('backToStep2', 'click', () => goToStep(2));
-    addSafeListener('backToStep3', 'click', () => goToStep(3));
-
-
-    // --- Service & Addon Selection Logic ---
-    const serviceOptions = document.querySelectorAll('.service-option');
-    let selectedService = null;
-    
-    serviceOptions.forEach(option => {
-        option.addEventListener('click', function () {
-            selectService(this);
-        });
-    });
-
-    function selectService(option) {
-        serviceOptions.forEach(opt => opt.classList.remove('selected'));
-        option.classList.add('selected');
-        selectedService = option.getAttribute('data-service');
-        updateSummary();
-    }
-
-    const addonOptions = document.querySelectorAll('.addon-option');
-    const selectedAddons = [];
-
-    addonOptions.forEach(option => {
-        option.addEventListener('click', function () {
-            const addon = this.getAttribute('data-addon');
-            if (this.classList.contains('selected')) {
-                this.classList.remove('selected');
-                const index = selectedAddons.indexOf(addon);
-                if (index > -1) selectedAddons.splice(index, 1);
-            } else {
-                this.classList.add('selected');
-                selectedAddons.push(addon);
-            }
-            updateSummary();
-        });
-    });
-
-    // --- Payment Selection ---
-    const paymentOptions = document.querySelectorAll('.payment-option');
-    paymentOptions.forEach(option => {
-        option.addEventListener('click', function () {
-            paymentOptions.forEach(opt => opt.classList.remove('selected'));
-            this.classList.add('selected');
-        });
-    });
-
-    // --- Account Type Toggle ---
-    const guestRadio = document.getElementById('guest');
-    const createAccountRadio = document.getElementById('create-account');
-    const guestFields = document.getElementById('guest-fields');
-    const accountFields = document.getElementById('account-fields');
-
-    if(guestRadio && createAccountRadio) {
-        guestRadio.addEventListener('change', function () {
-            if (this.checked) {
-                guestFields.style.display = 'block';
-                accountFields.style.display = 'none';
-            }
-        });
-        createAccountRadio.addEventListener('change', function () {
-            if (this.checked) {
-                guestFields.style.display = 'none';
-                accountFields.style.display = 'block';
-            }
-        });
-    }
-
-    // --- Step Switcher ---
-    function goToStep(step) {
-        document.querySelectorAll('.step-content').forEach(content => content.classList.remove('active'));
-        const targetStep = document.getElementById(`step${step}`);
-        if(targetStep) targetStep.classList.add('active');
-
-        document.querySelectorAll('.progress-step').forEach(stepEl => {
-            stepEl.classList.remove('active', 'completed');
-        });
-
-        for (let i = 1; i <= step; i++) {
-            const stepEl = document.querySelector(`.progress-step[data-step="${i}"]`);
-            if(stepEl) {
-                if (i === step) stepEl.classList.add('active');
-                else stepEl.classList.add('completed');
-            }
-        }
-    }
-
-    // --- Summary Calculation ---
-    function updateSummary() {
-        const servicePrices = { 'balcony': 500, 'lawn': 800, 'full': 1200, 'pest': 600, 'planting': 700 };
-        const serviceNames = { 'balcony': 'Balcony Garden', 'lawn': 'Lawn Care', 'full': 'Full Garden', 'pest': 'Pest Control', 'planting': 'Planting' };
-        const addonPrices = { 'fertilizer': 150, 'pest-control': 250, 'tool-sharpening': 100 };
-        const addonNames = { 'fertilizer': 'Fertilizer', 'pest-control': 'Pest Control', 'tool-sharpening': 'Sharpening' };
-
-        // Update Service
-        if (selectedService) {
-            const sName = document.getElementById('summary-service');
-            const sCost = document.getElementById('summary-base-cost');
-            if(sName) sName.textContent = serviceNames[selectedService];
-            if(sCost) sCost.textContent = `₹${servicePrices[selectedService]}`;
-        }
-
-        // Update Date/Time
-        const addr = document.getElementById('address').value;
-        const date = document.getElementById('date').value;
-        const time = document.getElementById('time').value;
-        
-        if(addr) document.getElementById('summary-address').textContent = addr;
-        if(date) document.getElementById('summary-date').textContent = date;
-        if(time) document.getElementById('summary-time').textContent = time;
-
-        // Update Addons
-        const addonsSummary = document.getElementById('addons-summary');
-        if(addonsSummary) {
-            addonsSummary.innerHTML = '';
-            let addonsTotal = 0;
-            selectedAddons.forEach(addon => {
-                const price = addonPrices[addon] || 0;
-                addonsTotal += price;
-                const div = document.createElement('div');
-                div.className = 'summary-item';
-                div.innerHTML = `<span>+ ${addonNames[addon]}</span><span>₹${price}</span>`;
-                addonsSummary.appendChild(div);
-            });
-
-            // Total
-            const base = servicePrices[selectedService] || 0;
-            const total = base + addonsTotal;
-            const totalEl = document.getElementById('summary-total');
-            const finalTotalEl = document.getElementById('final-total');
-            if(totalEl) totalEl.textContent = `₹${total}`;
-            if(finalTotalEl) finalTotalEl.textContent = `₹${total}`;
-        }
-    }
-
-    // --- Reset Form ---
-    function resetBookingForm() {
-        goToStep(1);
-        selectedService = null;
-        selectedAddons.length = 0;
-        
-        // Clear inputs
-        const inputs = ['address', 'date', 'time', 'guest-email', 'account-email', 'account-password', 'account-confirm-password', 'coupon'];
-        inputs.forEach(id => {
-            const el = document.getElementById(id);
-            if(el) el.value = '';
-        });
-        
-        const terms = document.getElementById('terms');
-        if(terms) terms.checked = false;
-
-        // Reset Classes
-        serviceOptions.forEach(o => o.classList.remove('selected'));
-        addonOptions.forEach(o => o.classList.remove('selected'));
-        
-        // Defaults
-        if(guestRadio) {
-            guestRadio.checked = true;
-            guestFields.style.display = 'block';
-            accountFields.style.display = 'none';
-        }
-        updateSummary();
-    }
-
-    // --- PAY NOW (AJAX SUBMISSION) ---
-    const payNowBtn = document.getElementById('payNow');
-    if (payNowBtn) {
-        payNowBtn.addEventListener('click', function () {
-            const terms = document.getElementById('terms');
-            if (terms && !terms.checked) {
-                Swal.fire({ icon: 'warning', title: 'Terms Required', text: 'Please agree to the Terms & Conditions', confirmButtonColor: '#2e7d32' });
-                return;
             }
 
-            // Gather Data
-            const isGuest = document.getElementById('guest').checked;
-            let email = isGuest ? document.getElementById('guest-email').value : document.getElementById('account-email').value;
-            let accountType = isGuest ? 'guest' : 'registered';
+            // Modal Elements
+            const bookingModal = document.getElementById('bookingModal');
+            const loginModal = document.getElementById('loginModal');
+            const bookingStepsContainer = document.getElementById('bookingSteps');
+            const paymentProcessingView = document.getElementById('paymentProcessing');
+            const paymentSuccessView = document.getElementById('paymentSuccess');
 
-            if (!email) {
-                Swal.fire({ icon: 'error', title: 'Email Required', text: 'Please enter your email address.', confirmButtonColor: '#2e7d32' });
-                return;
-            }
+            // Booking Logic Variables
+            const serviceOptions = document.querySelectorAll('.service-option');
+            let selectedService = null;
+            const addonOptions = document.querySelectorAll('.addon-option');
+            const selectedAddons = [];
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const guestRadio = document.getElementById('guest');
+            const createAccountRadio = document.getElementById('create-account');
+            const guestFields = document.getElementById('guest-fields');
+            const accountFields = document.getElementById('account-fields');
+            const payNowBtn = document.getElementById('payNow');
 
-            // Calculate Total
-            const servicePrices = { 'balcony': 500, 'lawn': 800, 'full': 1200, 'pest': 600, 'planting': 700 };
-            const addonPrices = { 'fertilizer': 150, 'pest-control': 250, 'tool-sharpening': 100 };
-            
-            let total = servicePrices[selectedService] || 0;
-            selectedAddons.forEach(addon => total += (addonPrices[addon] || 0));
-
-            // Payment Method
-            let selectedPayment = 'razorpay';
-            document.querySelectorAll('.payment-option').forEach(opt => {
-                if(opt.classList.contains('selected')) selectedPayment = opt.getAttribute('data-payment');
-            });
-
-            // Payload
-            const formData = {
-                service: selectedService,
-                addons: selectedAddons,
-                address: document.getElementById('address').value,
-                date: document.getElementById('date').value,
-                time: document.getElementById('time').value,
-                email: email,
-                account_type: accountType,
-                total_price: total,
-                payment_method: selectedPayment
+            // Price Configuration
+            const servicePrices = {
+                'balcony': 1,
+                'lawn': 1,
+                'full': 1,
+                'pest': 1,
+                'planting': 1,
+                'indoor': 1,
+                'pruning': 1,
+                'tree': 1,
+                'design': 1
+            };
+            const serviceNames = {
+                'balcony': 'Balcony Garden',
+                'lawn': 'Lawn Care',
+                'full': 'Full Garden',
+                'pest': 'Pest Control',
+                'planting': 'Planting',
+                'indoor': 'Indoor Plant Care',
+                'pruning': 'Cutting & Pruning',
+                'tree': 'Tree Cutting',
+                'design': 'Garden Design'
+            };
+            const addonPrices = {
+                'fertilizer': 1,
+                'pest-control': 1,
+                'tool-sharpening': 1
+            };
+            const addonNames = {
+                'fertilizer': 'Premium Fertilizer',
+                'pest-control': 'Organic Pest Control',
+                'tool-sharpening': 'Tool Sharpening'
             };
 
-            // Send Request
-            payNowBtn.disabled = true;
-            payNowBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            // Utility Functions
+            function showPaymentError(message) {
+                paymentProcessingView.classList.remove('active');
+                bookingStepsContainer.style.display = 'block';
+                if (payNowBtn) payNowBtn.disabled = false;
 
-            // Check for CSRF Token
-            const csrfToken = document.querySelector('meta[name="csrf-token"]');
-            if (!csrfToken) {
-                console.error('CSRF Token missing');
-                Swal.fire({ icon: 'error', title: 'Configuration Error', text: 'CSRF token is missing in head tag.' });
-                payNowBtn.disabled = false;
-                return;
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Payment Error',
+                    text: message,
+                    confirmButtonColor: '#2e7d32'
+                });
             }
 
-            fetch('/book-appointment', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken.getAttribute('content')
-                },
-                body: JSON.stringify(formData)
-            })
-            .then(response => response.json())
-            .then(data => {
-                payNowBtn.disabled = false;
-                payNowBtn.innerHTML = 'Pay Now';
+            function showPaymentSuccess(booking) {
+                paymentProcessingView.classList.remove('active');
+                bookingStepsContainer.style.display = 'none';
+                paymentSuccessView.classList.add('active');
 
-                if (data.status === 'success') {
-                    // Success - Close Modal & Show Toast
-                    if(bookingModal) bookingModal.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                    resetBookingForm();
+                const bookingDetails = document.getElementById('bookingDetails');
+                if (bookingDetails) {
+                    bookingDetails.innerHTML = `
+                        <p><strong>Booking ID:</strong> ${booking.booking_id}</p>
+                        <p><strong>Service:</strong> ${serviceNames[booking.service_type] || booking.service_type}</p>
+                        <p><strong>Date:</strong> ${booking.booking_date}</p>
+                        <p><strong>Time:</strong> ${booking.time_slot}</p>
+                        <p><strong>Address:</strong> ${booking.address}</p>
+                        <p><strong>Total Paid:</strong> ₹${booking.total_price}</p>
+                    `;
+                }
+
+                const closeAfterSuccessBtn = document.getElementById('closeAfterSuccess');
+                if (closeAfterSuccessBtn) {
+                    closeAfterSuccessBtn.onclick = function() {
+                        closeModals();
+                        resetBookingForm();
+                        paymentSuccessView.classList.remove('active');
+                        bookingStepsContainer.style.display = 'block';
+                    };
+                }
+            }
+
+            function goToStep(step) {
+                document.querySelectorAll('.step-content').forEach(content => content.classList.remove('active'));
+                const targetStep = document.getElementById(`step${step}`);
+                if (targetStep) targetStep.classList.add('active');
+
+                document.querySelectorAll('.progress-step').forEach(stepEl => {
+                    stepEl.classList.remove('active', 'completed');
+                });
+
+                for (let i = 1; i <= step; i++) {
+                    const stepEl = document.querySelector(`.progress-step[data-step="${i}"]`);
+                    if (stepEl) {
+                        if (i === step) stepEl.classList.add('active');
+                        else stepEl.classList.add('completed');
+                    }
+                }
+            }
+
+            function updateSummary() {
+                const basePrice = servicePrices[selectedService] || 0;
+                const serviceNameDisplay = serviceNames[selectedService] || '-';
+                
+                const sName = document.getElementById('summary-service');
+                const sCost = document.getElementById('summary-base-cost');
+                if (sName) sName.textContent = serviceNameDisplay;
+                if (sCost) sCost.textContent = `₹${basePrice}`;
+
+                const addr = document.getElementById('address').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+
+                if (document.getElementById('summary-address')) document.getElementById('summary-address').textContent = addr || '-';
+                if (document.getElementById('summary-date')) document.getElementById('summary-date').textContent = date || '-';
+                if (document.getElementById('summary-time')) document.getElementById('summary-time').textContent = time || '-';
+
+                const addonsSummary = document.getElementById('addons-summary');
+                let addonsTotal = 0;
+                if (addonsSummary) {
+                    addonsSummary.innerHTML = '';
+                    selectedAddons.forEach(addon => {
+                        const price = addonPrices[addon] || 0;
+                        addonsTotal += price;
+                        const div = document.createElement('div');
+                        div.className = 'summary-item';
+                        div.innerHTML = `<span>+ ${addonNames[addon]}</span><span>₹${price}</span>`;
+                        addonsSummary.appendChild(div);
+                    });
+                }
+
+                const total = basePrice + addonsTotal;
+                const totalEl = document.getElementById('summary-total');
+                const finalTotalEl = document.getElementById('final-total');
+                if (totalEl) totalEl.textContent = `₹${total}`;
+                if (finalTotalEl) finalTotalEl.textContent = `₹${total}`;
+
+                return total;
+            }
+
+            function closeModals() {
+                if (bookingModal) bookingModal.classList.remove('active');
+                if (loginModal) loginModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                resetBookingForm();
+            }
+
+            function resetBookingForm() {
+                goToStep(1);
+                selectedService = null;
+                selectedAddons.length = 0;
+
+                const inputs = ['address', 'date', 'time', 'guest-email', 'account-email', 'account-password', 'account-confirm-password', 'coupon'];
+                inputs.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+
+                const terms = document.getElementById('terms');
+                if (terms) terms.checked = false;
+
+                serviceOptions.forEach(o => o.classList.remove('selected'));
+                addonOptions.forEach(o => o.classList.remove('selected'));
+                paymentOptions.forEach(o => o.classList.remove('selected'));
+                const defaultPayment = document.querySelector('.payment-option[data-payment="razorpay"]');
+                if (defaultPayment) defaultPayment.classList.add('selected');
+
+                if (guestRadio) {
+                    guestRadio.checked = true;
+                    if (guestFields) guestFields.style.display = 'block';
+                    if (accountFields) accountFields.style.display = 'none';
+                }
+                updateSummary();
+            }
+
+            function handlePaymentFailure(response, bookingData) {
+                console.error('Payment failed:', response.error);
+
+                fetch('/payment-failed', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        error: response.error,
+                        booking_data: bookingData
+                    })
+                }).catch(error => console.error('Error logging payment failure:', error));
+
+                showPaymentError(`Payment failed: ${response.error.description || 'Transaction cancelled by user.'}`);
+            }
+
+            function handlePaymentSuccess(response, bookingData, orderData) {
+                paymentProcessingView.innerHTML = '<i class="fas fa-check-circle" style="color: var(--secondary);"></i><h2>Verifying Payment...</h2><p>Please wait while we confirm your transaction.</p>';
+
+                fetch('/verify-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    },
+                    body: JSON.stringify({
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_signature: response.razorpay_signature,
+                        booking_data: bookingData,
+                        booking_id: orderData.booking_id
+                    })
+                })
+                .then(response => {
+                    if (response.ok) return response.json();
+                    throw new Error('Server error during verification.');
+                })
+                .then(data => {
+                    if (data.status === 'success') {
+                        showPaymentSuccess(data.booking);
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'success',
+                            title: 'Payment Confirmed!',
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true
+                        });
+                    } else {
+                        showPaymentError(data.message || 'Payment verification failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error verifying payment:', error);
+                    showPaymentError('Payment verification failed. Please contact support.');
+                });
+            }
+
+            function initializeRazorpayCheckout(orderData, bookingData) {
+                if (payNowBtn) payNowBtn.disabled = false;
+
+                const options = {
+                    key: orderData.razorpay_key,
+                    amount: orderData.amount,
+                    currency: orderData.currency,
+                    name: 'Malibhaiyya',
+                    description: 'Gardening Service Booking',
+                    order_id: orderData.id,
+                    handler: function(response) {
+                        handlePaymentSuccess(response, bookingData, orderData);
+                    },
+                    prefill: {
+                        name: bookingData.name || 'Customer',
+                        email: bookingData.email,
+                        contact: bookingData.phone || '9999999999'
+                    },
+                    notes: {
+                        booking_data: JSON.stringify(bookingData),
+                        booking_id: orderData.booking_id
+                    },
+                    theme: {
+                        color: '#2e7d32'
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+
+                rzp.on('close', function() {
+                    paymentProcessingView.classList.remove('active');
+                    bookingStepsContainer.style.display = 'block';
+                    if (payNowBtn) payNowBtn.disabled = false;
 
                     Swal.fire({
                         toast: true,
                         position: 'top-end',
-                        icon: 'success',
-                        title: 'Booking Confirmed!',
+                        icon: 'info',
+                        title: 'Payment Window Closed',
+                        text: 'You can try again or select a different payment method.',
                         showConfirmButton: false,
-                        timer: 3000,
-                        timerProgressBar: true
+                        timer: 4000
                     });
-                } else {
-                    // Error
-                    let msg = data.message || 'Something went wrong';
-                    if(data.errors) msg = Object.values(data.errors).flat().join('\n');
-                    Swal.fire({ icon: 'error', title: 'Booking Failed', text: msg, confirmButtonColor: '#2e7d32' });
+                });
+
+                rzp.on('payment.failed', function(response) {
+                    handlePaymentFailure(response, bookingData);
+                });
+            }
+
+            function createRazorpayOrder(bookingData) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]');
+                
+                // Fixed: Use absolute URL instead of Blade syntax
+                const RAZORPAY_ORDER_URL = '/create-order';
+
+                if (!csrfToken) {
+                    showPaymentError('Configuration Error: CSRF token is missing.');
+                    if (payNowBtn) payNowBtn.disabled = false;
+                    return;
                 }
-            })
-            .catch(error => {
-                payNowBtn.disabled = false;
-                payNowBtn.innerHTML = 'Pay Now';
-                console.error(error);
-                Swal.fire({ icon: 'error', title: 'Network Error', text: 'Could not connect to server.' });
+
+                fetch(RAZORPAY_ORDER_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken.getAttribute('content')
+                    },
+                    body: JSON.stringify(bookingData)
+                })
+                .then(response => {
+                    if (response.ok) return response.json();
+                    return response.json().then(errorData => {
+                        throw new Error(errorData.message || `Server responded with status: ${response.status}`);
+                    });
+                })
+                .then(data => {
+                    if (data.status === 'success') {
+                        initializeRazorpayCheckout(data.order, bookingData);
+                    } else {
+                        showPaymentError(data.message || 'Failed to create payment order.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error creating Razorpay order:', error);
+                    showPaymentError(error.message || 'Network error. Please try again.');
+                    if (payNowBtn) payNowBtn.disabled = false;
+                });
+            }
+
+            function handleOtherPayment(bookingData) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]');
+                if (!csrfToken) {
+                    showPaymentError('Configuration Error: CSRF token is missing.');
+                    if (payNowBtn) payNowBtn.disabled = false;
+                    return;
+                }
+
+                fetch('/book-appointment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken.getAttribute('content')
+                    },
+                    body: JSON.stringify(bookingData)
+                })
+                .then(response => {
+                    if (response.ok) return response.json();
+                    return response.json().then(errorData => {
+                        throw new Error(errorData.message || `Server responded with status: ${response.status}`);
+                    });
+                })
+                .then(data => {
+                    if (payNowBtn) payNowBtn.disabled = false;
+                    if (data.status === 'success') {
+                        showPaymentSuccess({
+                            booking_id: data.booking_id,
+                            service_type: bookingData.service,
+                            booking_date: bookingData.date,
+                            time_slot: bookingData.time,
+                            address: bookingData.address,
+                            total_price: bookingData.total_price
+                        });
+                    } else {
+                        showPaymentError(data.message || 'Failed to create booking.');
+                    }
+                })
+                .catch(error => {
+                    if (payNowBtn) payNowBtn.disabled = false;
+                    console.error('Error in COD booking:', error);
+                    showPaymentError(error.message || 'Network error during booking. Please try again.');
+                });
+            }
+
+            // Header Scroll Effect
+            const header = document.getElementById('header');
+            if (header) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 50) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                });
+            }
+
+            // Progress Bar
+            window.addEventListener('scroll', function() {
+                const winHeight = window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight;
+                const winTop = window.pageYOffset;
+                const progressBar = document.getElementById('progressBar');
+                if (progressBar && docHeight > winHeight) {
+                    const progress = (winTop / (docHeight - winHeight)) * 100;
+                    progressBar.style.width = progress + '%';
+                }
             });
-        });
-    }
 
-    // --- FAQ Accordion ---
-    document.querySelectorAll('.faq-question').forEach(q => {
-        q.addEventListener('click', function() {
-            const item = this.parentElement;
-            const isActive = item.classList.contains('active');
-            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-            if(!isActive) item.classList.add('active');
-        });
-    });
+            // Scroll to Top
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (scrollToTopBtn) {
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        scrollToTopBtn.classList.add('active');
+                    } else {
+                        scrollToTopBtn.classList.remove('active');
+                    }
+                });
+                scrollToTopBtn.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
 
-    // --- Date Input Min ---
-    const dateInput = document.getElementById('date');
-    if(dateInput) {
-        dateInput.min = new Date().toISOString().split('T')[0];
-    }
-});
-</script>
+            // Mobile Menu
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+            if (mobileMenu && navLinks) {
+                mobileMenu.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                });
+            }
+            
+            // Open Booking Modal Functions
+            function openBookingModal(e) {
+                if (e) e.preventDefault();
+                if (bookingModal) {
+                    bookingModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    resetBookingForm();
+                    bookingStepsContainer.style.display = 'block';
+                    paymentProcessingView.classList.remove('active');
+                    paymentSuccessView.classList.remove('active');
+                }
+            }
+
+            // Attach to all Booking Buttons safely
+            addSafeListener('bookAppointmentBtn', 'click', openBookingModal);
+            addSafeListener('heroBookBtn', 'click', openBookingModal);
+            addSafeListener('viewAllServices', 'click', openBookingModal);
+
+            // Service Cards Buttons
+            document.querySelectorAll('.book-service-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const service = this.getAttribute('data-service');
+                    openBookingModal();
+
+                    setTimeout(() => {
+                        const serviceOption = document.querySelector(`.service-option[data-service="${service}"]`);
+                        if (serviceOption) {
+                            selectService(serviceOption);
+                        }
+                    }, 100);
+                });
+            });
+
+            // Close Modal Functions
+            addSafeListener('closeBookingModal', 'click', closeModals);
+            addSafeListener('closeLoginModal', 'click', closeModals);
+
+            // Click outside to close
+            window.addEventListener('click', function(e) {
+                if (e.target === bookingModal || e.target === loginModal) {
+                    closeModals();
+                }
+            });
+
+            // Login Modal Logic
+            function openLoginModal(e) {
+                if (e) e.preventDefault();
+                if (bookingModal) bookingModal.classList.remove('active');
+                if (loginModal) {
+                    loginModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            addSafeListener('loginFromBooking', 'click', openLoginModal);
+
+            // Booking Step Navigation
+            addSafeListener('nextToStep2', 'click', () => {
+                if (!selectedService) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Select Service',
+                        text: 'Please select a service to continue',
+                        confirmButtonColor: '#2e7d32'
+                    });
+                    return;
+                }
+                goToStep(2);
+            });
+
+            addSafeListener('nextToStep3', 'click', () => {
+                const addr = document.getElementById('address').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+                if (!addr || !date || !time) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Missing Details',
+                        text: 'Please fill in all schedule details',
+                        confirmButtonColor: '#2e7d32'
+                    });
+                    return;
+                }
+                updateSummary();
+                goToStep(3);
+            });
+
+            addSafeListener('nextToStep4', 'click', () => {
+                updateSummary();
+                goToStep(4);
+            });
+
+            addSafeListener('backToStep1', 'click', () => goToStep(1));
+            addSafeListener('backToStep2', 'click', () => goToStep(2));
+            addSafeListener('backToStep3', 'click', () => goToStep(3));
+
+            // Service & Addon Selection Logic
+            serviceOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    selectService(this);
+                });
+            });
+
+            function selectService(option) {
+                serviceOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedService = option.getAttribute('data-service');
+                updateSummary();
+            }
+
+            addonOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const addon = this.getAttribute('data-addon');
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        const index = selectedAddons.indexOf(addon);
+                        if (index > -1) selectedAddons.splice(index, 1);
+                    } else {
+                        this.classList.add('selected');
+                        selectedAddons.push(addon);
+                    }
+                    updateSummary();
+                });
+            });
+
+            // Payment Selection
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            // Account Type Toggle
+            if (guestRadio && createAccountRadio) {
+                guestRadio.addEventListener('change', function() {
+                    if (this.checked) {
+                        guestFields.style.display = 'block';
+                        accountFields.style.display = 'none';
+                    }
+                });
+                createAccountRadio.addEventListener('change', function() {
+                    if (this.checked) {
+                        guestFields.style.display = 'none';
+                        accountFields.style.display = 'block';
+                    }
+                });
+            }
+            
+            // FAQ Accordion
+            document.querySelectorAll('.faq-question').forEach(q => {
+                q.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const isActive = item.classList.contains('active');
+                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+
+            // Date Input Min
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                dateInput.min = new Date().toISOString().split('T')[0];
+            }
+
+            // Contact Form Submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Request Submitted!',
+                        text: 'We will contact you soon for your free garden inspection.',
+                        confirmButtonColor: '#2e7d32'
+                    });
+                    contactForm.reset();
+                });
+            }
+
+            // PAY NOW / Payment Flow LISTENER
+            if (payNowBtn) {
+                payNowBtn.addEventListener('click', function() {
+                    const terms = document.getElementById('terms');
+                    const total = updateSummary();
+                    const selectedPaymentMethod = document.querySelector('.payment-option.selected').getAttribute('data-payment');
+                    const isGuest = document.getElementById('guest').checked;
+                    let email = isGuest ? document.getElementById('guest-email').value : document.getElementById('account-email').value;
+
+                    // Validation Checks
+                    if (terms && !terms.checked) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Terms Required',
+                            text: 'Please agree to the Terms & Conditions',
+                            confirmButtonColor: '#2e7d32'
+                        });
+                        return;
+                    }
+
+                    if (!email) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Email Required',
+                            text: 'Please enter your email address.',
+                            confirmButtonColor: '#2e7d32'
+                        });
+                        return;
+                    }
+
+                    // Gather booking data
+                    const bookingData = {
+                        service: selectedService,
+                        addons: selectedAddons,
+                        address: document.getElementById('address').value,
+                        date: document.getElementById('date').value,
+                        time: document.getElementById('time').value,
+                        email: email,
+                        account_type: isGuest ? 'guest' : 'registered',
+                        total_price: total,
+                        payment_method: selectedPaymentMethod,
+                        name: document.getElementById('name') ? document.getElementById('name').value : 'Guest User',
+                        phone: document.getElementById('phone') ? document.getElementById('phone').value : '9999999999'
+                    };
+
+                    payNowBtn.disabled = true;
+
+                    // Dispatch to Payment Handler
+                    if (selectedPaymentMethod === 'razorpay') {
+                        bookingStepsContainer.style.display = 'none';
+                        paymentProcessingView.classList.add('active');
+                        createRazorpayOrder(bookingData);
+                    } else {
+                        handleOtherPayment(bookingData);
+                    }
+                });
+            }
+        });
+    </script>
 </body>
-
 </html>

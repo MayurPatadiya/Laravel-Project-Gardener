@@ -1,407 +1,190 @@
 @extends('layouts.gardener')
 
-@section('title', 'Dashboard')
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('assets/css/gardener/dashboard.css') }}">
-@endpush
+@section('title', 'Gardener Dashboard')
 
 
 @section('content')
-
-    {{-- Your dashboard content moved here --}}
-    <div class="welcome-banner">
-        <h2>Welcome back, Alex!</h2>
-        <p>You have 3 appointments scheduled for today</p>
+    {{-- WELCOME BANNER --}}
+    <div class="bg-primary bg-opacity-10 rounded-4 p-4 p-lg-5 mb-4 position-relative overflow-hidden">
+        <div class="position-relative z-2">
+            <h2 class="fw-bold text-dark mb-1">Welcome back, Gardener! 👋</h2>
+            <p class="text-muted mb-0">You have <strong class="text-primary">3 appointments</strong> scheduled for today.</p>
+        </div>
+        {{-- Decorative Icon --}}
+        <i class="fas fa-leaf position-absolute text-success opacity-25"
+            style="font-size: 10rem; right: -20px; bottom: -40px;"></i>
     </div>
 
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-icon primary">
-                <i class="fas fa-calendar-check"></i>
-            </div>
-            <div class="stat-info">
-                <h3>12</h3>
-                <p>Upcoming Jobs</p>
-            </div>
+    {{-- 1. STATS GRID --}}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-4">
+        <div class="col">
+            <x-stat-card icon="fas fa-calendar-check" value="12" label="Upcoming Jobs" color="primary" />
         </div>
-        <div class="stat-card">
-            <div class="stat-icon warning">
-                <i class="fas fa-clock"></i>
-            </div>
-            <div class="stat-info">
-                <h3>5</h3>
-                <p>Pending Requests</p>
-            </div>
+        <div class="col">
+            <x-stat-card icon="fas fa-clock" value="5" label="Pending Requests" color="warning" />
         </div>
-        <div class="stat-card">
-            <div class="stat-icon success">
-                <i class="fas fa-dollar-sign"></i>
-            </div>
-            <div class="stat-info">
-                <h3>$1,240</h3>
-                <p>Monthly Earnings</p>
-            </div>
+        <div class="col">
+            <x-stat-card icon="fas fa-dollar-sign" value="$1,240" label="Monthly Earnings" color="success" />
         </div>
-        <div class="stat-card">
-            <div class="stat-icon primary">
-                <i class="fas fa-star"></i>
-            </div>
-            <div class="stat-info">
-                <h3>4.8</h3>
-                <p>Customer Rating</p>
-            </div>
+        <div class="col">
+            <x-stat-card icon="fas fa-star" value="4.8" label="Rating" color="info" />
         </div>
     </div>
 
-    <div class="section-title">
-        <h2>Today's Schedule</h2>
-        <a href="#" class="view-all">View All</a>
-    </div>
-    <div class="schedule-container">
-        <div class="schedule-card">
-            <div class="schedule-header">
-                <span class="schedule-time">9:00 AM</span>
-                <span class="schedule-service">Lawn Care</span>
+    <div class="row g-4 mb-4">
+        {{-- 2. TODAY'S SCHEDULE (Left Column) --}}
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-dark m-0">Today's Schedule</h5>
+                <a href="#" class="text-decoration-none text-primary fw-medium small">View Calendar</a>
             </div>
-            <h3 class="schedule-client">Sarah M.</h3>
-            <p class="schedule-address">
-                <i class="fas fa-map-marker-alt"></i>
-                123 Green St, Suburbia
-            </p>
-            <div class="schedule-actions">
-                <button class="btn btn-outline details-btn" data-client="Sarah M." data-service="Lawn Care"
-                    data-time="9:00 AM" data-address="123 Green St, Suburbia">
-                    <i class="fas fa-info-circle"></i> Details
-                </button>
 
-                <x-button color="success"><i class="fas fa-directions"></i> Directions</x-button>
+            <x-schedule-card time="9:00 AM" service="Lawn Care" client="Sarah Mitchell" address="123 Green St, Suburbia" />
+            <x-schedule-card time="1:00 PM" service="Balcony Setup" client="Mark Robinson"
+                address="456 Highrise Ave, Apt 15B" />
+            <x-schedule-card time="4:00 PM" service="Pruning" client="Jenna K." address="789 Old Mill Rd" />
+        </div>
 
+        {{-- 3. BOOKING REQUESTS (Right Column) --}}
+        <div class="col-lg-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-dark m-0">New Requests</h5>
+                <span class="badge bg-danger rounded-pill">2 New</span>
             </div>
-        </div>
-        <div class="schedule-card">
-            <div class="schedule-header">
-                <span class="schedule-time">1:00 PM</span>
-                <span class="schedule-service">Balcony Setup</span>
-            </div>
-            <h3 class="schedule-client">Mark R.</h3>
-            <p class="schedule-address">
-                <i class="fas fa-map-marker-alt"></i>
-                456 Highrise Ave, Apt 15B
-            </p>
-            <div class="schedule-actions">
-                <button class="btn btn-outline details-btn" data-client="Mark R." data-service="Balcony Setup"
-                    data-time="1:00 PM" data-address="456 Highrise Ave, Apt 15B">
-                    <i class="fas fa-info-circle"></i> Details
-                </button>
-                <button class="btn btn-primary">
-                    <i class="fas fa-directions"></i> Directions
-                </button>
-            </div>
-        </div>
-        <div class="schedule-card">
-            <div class="schedule-header">
-                <span class="schedule-time">4:00 PM</span>
-                <span class="schedule-service">Pruning</span>
-            </div>
-            <h3 class="schedule-client">Jenna K.</h3>
-            <p class="schedule-address">
-                <i class="fas fa-map-marker-alt"></i>
-                789 Old Mill Rd
-            </p>
-            <div class="schedule-actions">
-                <button class="btn btn-outline details-btn" data-client="Jenna K." data-service="Pruning"
-                    data-time="4:00 PM" data-address="789 Old Mill Rd">
-                    <i class="fas fa-info-circle"></i> Details
-                </button>
-                <button class="btn btn-primary">
-                    <i class="fas fa-directions"></i> Directions
-                </button>
+
+            <div class="d-flex flex-column gap-3">
+                <x-request-card client="David Lee" date="Mon, Oct 26 @ 3:00 PM" service="Full Garden Maintenance"
+                    price="$85.00" />
+                <x-request-card client="Emily White" date="Tue, Oct 27 @ 10:00 AM" service="Pest Control" price="$50.00" />
             </div>
         </div>
     </div>
 
-    <div class="section-title">
-        <h2>Booking Requests</h2>
-        <a href="#" class="view-all">View All</a>
+    {{-- 4. QUICK ACTIONS --}}
+    <h5 class="fw-bold mb-3">Quick Actions</h5>
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+        <div class="col">
+            <x-action-card icon="fas fa-calendar-alt" title="Availability" link="{{ route('gardener.schedule') }}" />
+        </div>
+        <div class="col">
+            <x-action-card icon="fas fa-briefcase" title="All Jobs" link="{{ route('gardener.jobs') }}" />
+        </div>
+        <div class="col">
+            <x-action-card icon="fas fa-user" title="Profile" link="{{ route('gardener.profile') }}" />
+        </div>
+        <div class="col">
+            <x-action-card icon="fas fa-chart-line" title="Reports" />
+        </div>
     </div>
-    <div class="requests-container">
-        <div class="request-card">
-            <div class="request-header">
-                <div class="request-info">
-                    <h3 class="request-client">David L.</h3>
-                    <p class="request-details">
-                        <i class="fas fa-calendar-alt"></i>
-                        Mon, Oct 26 @ 3:00 PM
-                    </p>
-                    <p class="request-details">
-                        <i class="fas fa-leaf"></i>
-                        Full Garden Maintenance
-                    </p>
+
+    {{-- BOOKING DETAILS MODAL (Reused) --}}
+    <div class="modal fade" id="bookingDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold text-primary">Job Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="request-earning">
-                    <span class="earning-label">Est. Earning</span>
-                    <span class="earning-amount">$85.00</span>
+                <div class="modal-body pt-0">
+                    <div class="text-center mb-4">
+                        <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 60px; height: 60px;">
+                            <i class="fas fa-user fs-3"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-1" id="modalClientName">Client Name</h4>
+                        <p class="text-muted mb-0" id="modalService">Service Type</p>
+                    </div>
+
+                    <div class="bg-light p-3 rounded-3 mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-clock text-muted me-3" style="width: 20px;"></i>
+                            <span class="fw-medium text-dark" id="modalTime">Time</span>
+                        </div>
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt text-muted me-3 mt-1" style="width: 20px;"></i>
+                            <span class="fw-medium text-dark" id="modalClientAddress">Address</span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" id="modalDirectionsBtn"><i class="fas fa-directions me-2"></i>Get
+                            Directions</button>
+                    </div>
                 </div>
             </div>
-            <div class="request-actions">
-                <button class="btn btn-reject">
-                    <i class="fas fa-times"></i> Reject
-                </button>
-                <button class="btn btn-accept">
-                    <i class="fas fa-check"></i> Accept
-                </button>
-            </div>
-        </div>
-        <div class="request-card">
-            <div class="request-header">
-                <div class="request-info">
-                    <h3 class="request-client">Emily W.</h3>
-                    <p class="request-details">
-                        <i class="fas fa-calendar-alt"></i>
-                        Tue, Oct 27 @ 10:00 AM
-                    </p>
-                    <p class="request-details">
-                        <i class="fas fa-bug"></i>
-                        Pest Control
-                    </p>
-                </div>
-                <div class="request-earning">
-                    <span class="earning-label">Est. Earning</span>
-                    <span class="earning-amount">$50.00</span>
-                </div>
-            </div>
-            <div class="request-actions">
-                <button class="btn btn-reject">
-                    <i class="fas fa-times"></i> Reject
-                </button>
-                <button class="btn btn-accept">
-                    <i class="fas fa-check"></i> Accept
-                </button>
-            </div>
         </div>
     </div>
+@endsection
 
-    <div class="section-title">
-        <h2>Quick Actions</h2>
-    </div>
-    <div class="actions-container">
-        <div class="action-card">
-            <div class="action-icon">
-                <i class="fas fa-calendar-check"></i>
-            </div>
-            <span class="action-title">Set Availability</span>
-        </div>
-        <div class="action-card">
-            <div class="action-icon">
-                <i class="fas fa-briefcase"></i>
-            </div>
-            <span class="action-title">View All Jobs</span>
-        </div>
-        <div class="action-card">
-            <div class="action-icon">
-                <i class="fas fa-user-circle"></i>
-            </div>
-            <span class="action-title">My Profile</span>
-        </div>
-        <div class="action-card">
-            <div class="action-icon">
-                <i class="fas fa-chart-line"></i>
-            </div>
-            <span class="action-title">Earnings Report</span>
-        </div>
-    </div>
-    </div>
-    </div>
-    </div>
-    </div>
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- MODAL LOGIC ---
+            const bookingModal = new bootstrap.Modal(document.getElementById('bookingDetailsModal'));
 
-    <!-- Booking Details Modal -->
-    <div class="modal-overlay" id="bookingModal">
-        <script>
-            // Mobile menu functionality
-            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
-                document.getElementById('sidebar').classList.toggle('active');
+            document.querySelectorAll('.details-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.getElementById('modalClientName').textContent = this.dataset.client;
+                    document.getElementById('modalService').textContent = this.dataset.service;
+                    document.getElementById('modalTime').textContent = this.dataset.time;
+                    document.getElementById('modalClientAddress').textContent = this.dataset
+                        .address;
+                    bookingModal.show();
+                });
             });
 
-            // Close sidebar when clicking outside on mobile
-            document.addEventListener('click', function(event) {
-                const sidebar = document.getElementById('sidebar');
-                const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-
-                if (window.innerWidth <= 768 &&
-                    !sidebar.contains(event.target) &&
-                    !mobileMenuBtn.contains(event.target)) {
-                    sidebar.classList.remove('active');
-                }
+            document.getElementById('modalDirectionsBtn').addEventListener('click', function() {
+                const address = document.getElementById('modalClientAddress').textContent;
+                window.open(`https://maps.google.com/?q=${encodeURIComponent(address)}`, '_blank');
             });
 
-            // Booking request actions
-            document.querySelectorAll('.btn-accept').forEach(button => {
-                button.addEventListener('click', function() {
+            // --- ACCEPT/REJECT LOGIC ---
+            document.querySelectorAll('.btn-accept').forEach(btn => {
+                btn.addEventListener('click', function() {
                     const card = this.closest('.request-card');
-                    const clientName = card.querySelector('.request-client').textContent;
+                    const name = card.querySelector('.request-client').textContent;
 
-                    // Show loading state
-                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Accepting...';
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
                     this.disabled = true;
 
-                    // Simulate API call
                     setTimeout(() => {
-                        card.style.opacity = '0.7';
-                        card.innerHTML = `
-                        <div style="text-align: center; padding: 2rem;">
-                            <i class="fas fa-check-circle" style="color: var(--success); font-size: 2rem; margin-bottom: 1rem;"></i>
-                            <p>Booking accepted for ${clientName}</p>
-                        </div>
-                    `;
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Booking Accepted!',
+                            text: `You have accepted the job for ${name}.`,
+                            confirmButtonColor: '#2e7d32',
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                        card.remove(); // Remove from list
+                        // Update badge count logic here if real app
                     }, 1000);
                 });
             });
 
-            document.querySelectorAll('.btn-reject').forEach(button => {
-                button.addEventListener('click', function() {
+            document.querySelectorAll('.btn-reject').forEach(btn => {
+                btn.addEventListener('click', function() {
                     const card = this.closest('.request-card');
-                    const clientName = card.querySelector('.request-client').textContent;
+                    const name = card.querySelector('.request-client').textContent;
 
-                    if (confirm(`Are you sure you want to reject ${clientName}'s booking request?`)) {
-                        // Show loading state
-                        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Rejecting...';
-                        this.disabled = true;
-
-                        // Simulate API call
-                        setTimeout(() => {
-                            card.style.opacity = '0.7';
-                            card.innerHTML = `
-                            <div style="text-align: center; padding: 2rem;">
-                                <i class="fas fa-times-circle" style="color: var(--danger); font-size: 2rem; margin-bottom: 1rem;"></i>
-                                <p>Booking rejected for ${clientName}</p>
-                            </div>
-                        `;
-                        }, 1000);
-                    }
+                    Swal.fire({
+                        title: 'Reject Request?',
+                        text: `Are you sure you want to reject the job for ${name}?`,
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Yes, reject it'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            card.style.opacity = '0.5';
+                            Swal.fire('Rejected', 'The booking request has been rejected.',
+                                'success');
+                            setTimeout(() => card.remove(), 500);
+                        }
+                    });
                 });
             });
-
-            // Schedule card interactions
-            document.querySelectorAll('.schedule-card .btn-primary').forEach(button => {
-                button.addEventListener('click', function() {
-                    const card = this.closest('.schedule-card');
-                    const address = card.querySelector('.schedule-address').textContent.trim();
-                    alert(`Opening directions to: ${address}`);
-                });
-            });
-
-            // Quick actions functionality
-            document.querySelectorAll('.action-card').forEach(card => {
-                card.addEventListener('click', function() {
-                    const actionName = this.querySelector('.action-title').textContent;
-                    alert(`Opening ${actionName}`);
-                });
-            });
-
-            // Handle window resize
-            window.addEventListener('resize', function() {
-                if (window.innerWidth > 768) {
-                    document.getElementById('sidebar').classList.remove('active');
-                }
-            });
-
-            // Booking Details Modal Functionality
-            const bookingModal = document.getElementById('bookingModal');
-            const modalBackBtn = document.getElementById('modalBackBtn');
-            const modalRejectBtn = document.getElementById('modalRejectBtn');
-            const modalAcceptBtn = document.getElementById('modalAcceptBtn');
-            const modalDirectionsBtn = document.getElementById('modalDirectionsBtn');
-            const detailsButtons = document.querySelectorAll('.details-btn');
-
-            // Open modal when details button is clicked
-            detailsButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const clientName = this.getAttribute('data-client');
-                    const service = this.getAttribute('data-service');
-                    const time = this.getAttribute('data-time');
-                    const address = this.getAttribute('data-address');
-
-                    // Update modal content
-                    document.getElementById('modalClientName').textContent = clientName;
-                    document.getElementById('modalService').textContent = service;
-                    document.getElementById('modalTime').textContent = time;
-                    document.getElementById('modalClientAddress').textContent = address;
-
-                    // Show modal
-                    bookingModal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                });
-            });
-
-            // Close modal when back button is clicked
-            modalBackBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                bookingModal.classList.remove('active');
-                document.body.style.overflow = 'auto';
-            });
-
-            // Close modal when clicking outside
-            bookingModal.addEventListener('click', function(e) {
-                if (e.target === bookingModal) {
-                    bookingModal.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                }
-            });
-
-            // Modal directions button
-            modalDirectionsBtn.addEventListener('click', function() {
-                const address = document.getElementById('modalClientAddress').textContent;
-                alert(`Opening directions to: ${address}`);
-            });
-
-            // Modal accept booking
-            modalAcceptBtn.addEventListener('click', function() {
-                if (confirm('Are you sure you want to accept this booking?')) {
-                    // Show loading state
-                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Accepting...';
-                    this.disabled = true;
-
-                    // Simulate API call
-                    setTimeout(() => {
-                        alert('Booking accepted successfully!');
-                        bookingModal.classList.remove('active');
-                        document.body.style.overflow = 'auto';
-
-                        // Reset button
-                        this.innerHTML = '<i class="fas fa-check-circle"></i> Accept Booking';
-                        this.disabled = false;
-                    }, 1500);
-                }
-            });
-
-            // Modal reject booking
-            modalRejectBtn.addEventListener('click', function() {
-                if (confirm('Are you sure you want to reject this booking?')) {
-                    // Show loading state
-                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Rejecting...';
-                    this.disabled = true;
-
-                    // Simulate API call
-                    setTimeout(() => {
-                        alert('Booking rejected successfully!');
-                        bookingModal.classList.remove('active');
-                        document.body.style.overflow = 'auto';
-
-                        // Reset button
-                        this.innerHTML = '<i class="fas fa-times-circle"></i> Reject Booking';
-                        this.disabled = false;
-                    }, 1500);
-                }
-            });
-
-            // Phone number click functionality
-            document.querySelector('a[href^="tel:"]').addEventListener('click', function(e) {
-                e.preventDefault();
-                const phoneNumber = this.getAttribute('href').replace('tel:', '');
-                if (confirm(`Call ${phoneNumber}?`)) {
-                    alert(`Calling ${phoneNumber}...`);
-                }
-            });
-        </script>
-    @endsection
+        });
+    </script>
+@endpush

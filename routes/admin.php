@@ -5,9 +5,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\GardenerController;
-use App\Http\Controllers\ServiceController;     
+use App\Http\Controllers\ServiceController;    
+use App\Http\Controllers\CouponController; 
+use App\Http\Controllers\PaymentController;
 
-// Route::middleware(['auth', 'staff'])->group(function () {
+ Route::middleware(['auth', 'admin'])->group(function () {
         // Dashboard
         Route::get('/', function () {
             return view('admin.dashboard');
@@ -30,11 +32,11 @@ use App\Http\Controllers\ServiceController;
             return view('admin.customer-details');
         })->name('customers.details');
 
-// });
+ });
 
 
 
-Route::middleware(['auth'])->group(function () {
+// Route::middleware(['auth'])->group(function () {
     // Customers routes
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers');
         Route::get('/api/customers', [CustomerController::class, 'getCustomers'])->name('customers.data');
@@ -45,6 +47,8 @@ Route::middleware(['auth'])->group(function () {
 
         // Bookings
         Route::get('/bookings', [BookingController::class, 'index'])->name('index'); // This loads the Blade view
+
+
         Route::get('/api/bookings', [BookingController::class, 'getBookings'])->name('api.bookings');
         Route::get('/api/bookings/{id}', [BookingController::class, 'show'])->name('api.bookings.show');
         Route::post('/api/bookings/{id}/accept', [BookingController::class, 'accept'])->name('api.bookings.accept');
@@ -62,11 +66,19 @@ Route::middleware(['auth'])->group(function () {
 
         // Route::get('/services', function () { return view('admin.services'); })->name('gardeners');
         Route::get('/services', [ServiceController::class, 'index'])->name('services');
-        Route::get('/api/services', [ServiceController::class, 'getServices'])->name('list'); // Accepts ?type=x
-        Route::post('/api/services', [ServiceController::class, 'store'])->name('store');
-        Route::put('/api/services/{id}', [ServiceController::class, 'update'])->name('update');
-        Route::delete('/api/services/{id}', [ServiceController::class, 'destroy'])->name('delete');
-});
+        Route::get('/api/services', [ServiceController::class, 'getServices'])->name('services.list'); // Accepts ?type=x
+        Route::post('/api/services', [ServiceController::class, 'store'])->name('services.store');
+        Route::put('/api/services/{id}', [ServiceController::class, 'update'])->name('services.update');
+        Route::delete('/api/services/{id}', [ServiceController::class, 'destroy'])->name('services.delete');
+
+
+    // View Route
+    Route::get('/coupons', [CouponController::class, 'index'])->name('coupons');
+        Route::get('/api/coupons', [CouponController::class, 'getCoupons'])->name('couponslist');
+        Route::post('/api/coupons', [CouponController::class, 'store'])->name('coupons.store');
+        Route::put('/api/coupons/{id}', [CouponController::class, 'update'])->name('coupons.update');
+        Route::delete('/api/coupons/{id}', [CouponController::class, 'destroy'])->name('coupons.delete');
+// });
 
 // Pricing
 Route::get('/pricing', function () {
@@ -80,8 +92,3 @@ Route::get('/transactions', function () {
 })->name('transactions');
 
 // Coupons
-Route::prefix('coupons')->group(function () {
-    Route::get('/', function () { return 'Coupons List'; })->name('coupons');
-    Route::get('/create', function () { return 'Create Coupon'; })->name('coupons.create');
-    Route::get('/{id}/edit', function () { return "Edit Coupon: "; })->name('coupons.edit');
-});

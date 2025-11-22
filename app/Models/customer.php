@@ -24,4 +24,5 @@ class customer extends Model
         'joined_date' => 'date',
         'total_spent' => 'decimal:2'
     ];
+    
 }

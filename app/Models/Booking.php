@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
-    protected $fillable = [
+  protected $fillable = [
         'email',
         'account_type',
         'service_type',
@@ -16,11 +16,19 @@ class Booking extends Model
         'addons',
         'total_price',
         'payment_method',
+        'customer_name',
+        'customer_phone',
         'status'
     ];
 
     protected $casts = [
-        'addons' => 'array', // Automatically convert JSON to array
-        'booking_date' => 'date'
+        'addons' => 'array',
+        'booking_date' => 'date',
+        'total_price' => 'decimal:2'
     ];
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
 }

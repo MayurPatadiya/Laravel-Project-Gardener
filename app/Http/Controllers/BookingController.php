@@ -1,9 +1,14 @@
 <?php
+// app/Http/Controllers/BookingController.php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Booking;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+
+
 
 class BookingController extends Controller
 {
@@ -15,54 +20,73 @@ class BookingController extends Controller
         // This matches: resources/views/admin/bookings.blade.php
         return view('admin.bookings'); 
     }
-    public function store(Request $request)
+    
+   /**
+     * Stores a booking (Used ONLY for Cash on Delivery / 'other' payment types)
+     * Razorpay flow uses PaymentController::createOrder
+     */
+   public function store(Request $request)
     {
-        // 1. Validate Data
-        $validator = Validator::make($request->all(), [
-            'email' => 'required|email',
-            'service' => 'required|string',
-            'address' => 'required|string',
-            'date' => 'required|date|after_or_equal:today',
-            'time' => 'required|string',
-            'total_price' => 'required|numeric',
-            'payment_method' => 'required|string'
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 'error',
-                'errors' => $validator->errors()
-            ], 422);
-        }
-
-        // 2. Create Booking
         try {
-            $booking = Booking::create([
-                'email' => $request->email,
-                'account_type' => $request->account_type,
-                'service_type' => $request->service,
-                'address' => $request->address,
-                'booking_date' => $request->date,
-                'time_slot' => $request->time,
-                'addons' => $request->addons ?? [], // Handle empty addons
-                'total_price' => $request->total_price,
-                'payment_method' => $request->payment_method,
-                'status' => 'confirmed' // Or pending depending on payment logic
+            $validated = $request->validate([
+                'service' => 'required|string',
+                'addons' => 'sometimes|array',
+                'address' => 'required|string',
+                'date' => 'required|date',
+                'time' => 'required|string',
+                'email' => 'required|email',
+                'account_type' => 'required|string|in:guest,registered',
+                'total_price' => 'required|numeric|min:1',
+                'payment_method' => 'required|string|in:razorpay,other'
             ]);
 
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Booking confirmed successfully!',
-                'booking_id' => $booking->id
-            ], 200);
+            // For non-Razorpay payments (Cash on Delivery)
+            if ($validated['payment_method'] === 'other') {
+                $booking = Booking::create([
+                    'email' => $validated['email'],
+                    'account_type' => $validated['account_type'],
+                    'service_type' => $validated['service'],
+                    'address' => $validated['address'],
+                    'booking_date' => $validated['date'],
+                    'time_slot' => $validated['time'],
+                    'addons' => $validated['addons'] ?? [],
+                    'total_price' => $validated['total_price'],
+                    'payment_method' => $validated['payment_method'],
+                    'status' => 'confirmed' // Set to confirmed for COD
+                ]);
 
-        } catch (\Exception $e) {
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'Booking created successfully (COD)',
+                    'booking_id' => $booking->id
+                ]);
+            }
+            
+            // If payment_method is 'razorpay', this should redirect to the payment flow,
+            // but the frontend is designed to call PaymentController::createOrder directly.
+            // This case should ideally not be hit in the new flow, but we keep a fail-safe return.
             return response()->json([
                 'status' => 'error',
-                'message' => 'Database error: ' . $e->getMessage()
+                'message' => 'Invalid payment flow. Use /create-razorpay-order for Razorpay.',
+            ], 400);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+             return response()->json([
+                'status' => 'error',
+                'message' => 'Validation Failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Booking creation failed: ' . $e->getMessage());
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Failed to create booking: ' . $e->getMessage()
             ], 500);
         }
     }
+    
+    // ... (rest of the functions: getBookings, show, accept, destroy, export remain the same)
+    
         public function getBookings(Request $request)
     {
         try {
